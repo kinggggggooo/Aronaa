@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce8ef">
+<title>A R O N A — A Little Surprise ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #f8dce6;
+  --rose: #c77b98;
+  --dark: #59404c;
+  --cream: #fffaf5;
+  --light: #fff1f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(140deg,#fff7f3,#fce7ef,#f8e8ed);
+  color: var(--dark);
+  font-family: 'Quicksand',sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -40px;
+  color: #d88ba7;
+  opacity: .4;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+header {
+  position: relative;
+  z-index: 2;
+  padding: 22px 15px 10px;
+  text-align: center;
+}
+
+.logo {
+  font-family: 'Playfair Display',serif;
+  font-size: 25px;
+  letter-spacing: 6px;
+  color: #ae6683;
+}
+
+.sublogo {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 6px;
+  color: #a77c8b;
+}
+
+.music {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  z-index: 10;
+  border: 1px solid #e9c5d3;
+  background: #fff9f5;
+  color: #a65f7c;
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-size: 12px;
+  box-shadow: 0 4px 15px #c77b981c;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(92%,470px);
+  margin: 20px auto 35px;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 18px;
+}
+
+.progress span {
+  height: 4px;
+  flex: 1;
+  background: #ead5dc;
+  border-radius: 10px;
+  transition: .4s;
+}
+
+.progress span.active {
+  background: #c77b98;
+}
+
+.card {
+  min-height: 490px;
+  padding: 35px 23px 28px;
+  border: 1px solid #ffffff;
+  border-radius: 27px;
+  background: rgba(255,250,247,.88);
+  box-shadow: 0 15px 45px #a96b8317;
+  display: none;
+  text-align: center;
+  animation: appear .65s ease;
+  position: relative;
+}
+
+.card.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(18px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.emoji {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #bd8096;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: 30px;
+  line-height: 1.35;
+  font-weight: 500;
+  color: #a65f7c;
+  margin-bottom: 19px;
+}
+
+h2 {
+  font-family: 'Playfair Display',serif;
+  font-weight: 500;
+  color: #ad6c85;
+  font-size: 25px;
+  margin-bottom: 17px;
+}
+
+.message {
+  font-size: 15px;
+  line-height: 2;
+  color: #705663;
+  white-space: pre-line;
+}
+
+.highlight {
+  margin-top: 22px;
+  padding: 15px;
+  background: #fcebf0;
+  border-radius: 17px;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  color: #a45f7a;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.navbtn {
+  border: none;
+  padding: 13px 21px;
+  border-radius: 30px;
+  background: #c77b98;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 5px 15px #c77b9835;
+  transition: .2s;
+}
+
+.navbtn:active {
+  transform: scale(.94);
+}
+
+.navbtn.prev {
+  background: #fff9f6;
+  color: #a76c82;
+  border: 1px solid #e9cbd5;
+}
+
+.navbtn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.page-number {
+  font-size: 12px;
+  color: #a98190;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #aa8290;
+  padding: 22px 5px;
+}
+
+.envelope {
+  font-size: 72px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {transform:translateY(-9px)}
+}
+
+.final-note {
+  border: 1px dashed #d9a4b7;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 20px;
+  background: #fff4f5;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.signature {
+  font-family: 'Playfair Display',serif;
+  color: #ae6683;
+  font-size: 23px;
+  margin-top: 20px;
+}
+
+@media(max-width:380px) {
+  .card {padding:28px 17px;min-height:470px}
+  h1 {font-size:26px}
+  .message {font-size:14px}
+  .navbtn {padding:12px 16px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<header>
+  <div class="logo">A R O N A</div>
+  <div class="sublogo">A LITTLE SOMETHING FOR YOU ♡</div>
+</header>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  ♫ Music OFF
+</button>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<main class="container">
+
+  <div class="progress" id="progress"></div>
+
+  <!-- PAGE 1 -->
+  <section class="card active">
+    <div class="envelope">💌</div>
+    <div class="small">A little surprise</div>
+    <h1>Hey, A R O N A! ♡</h1>
+    <p class="message">
+      Aaj koi special occasion nahi hai...
+
+      Na birthday, na anniversary,
+      aur na hi koi festival.
+
+      Bas dil kiya ke aapke liye
+      kuch different kiya jaye.
+
+      To socha ek choti si website
+      bana di jaye. 😅
+    </p>
+    <div class="highlight">
+      Umeed hai aapko ye choti si effort achi lagegi. 🌸
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="card">
+    <div class="emoji">🌷</div>
+    <div class="small">Something I wanted to say</div>
+    <h2>Ek baat kahun?</h2>
+    <p class="message">
+      Apse baat karke acha lagta hai.
+
+      Kabhi kabhi koi khaas topic bhi nahi hota,
+      phir bhi conversation achi lagti hai.
+
+      Aapki choti choti baatein,
+      aapka baat karne ka andaaz...
+
+      Pata nahi, bas acha lagta hai.
+    </p>
+    <div class="highlight">
+      Aur haan, aap bhi achi ho.
+      Ye compliment hai, is par behas allowed nahi. 😂
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="card">
+    <div class="emoji">🤍</div>
+    <div class="small">A little honesty</div>
+    <h2>Main jaisa bhi hun...</h2>
+    <p class="message">
+      Main jaisa bhi hun, shayad aapko acha lagta hun.
+
+      Aur honestly, ye soch kar acha lagta hai
+      ke koi meri normal si personality ko bhi
+      appreciate karta hai.
+
+      Main perfect nahi hun,
+      aur na hi perfect hone ka koi claim hai.
+
+      Bas jo hun, wohi hun.
+    </p>
+    <div class="highlight">
+      Fake ban kar acha lagne se behtar hai,
+      asli reh kar samjha jana. ♡
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="card">
+    <div class="emoji">🙈</div>
+    <div class="small">That three-word moment</div>
+    <h2>I LOVE YOU? 👀</h2>
+    <p class="message">
+      Apne to I LOVE YOU bol diya...
+
+      Lekin maine abhi tak nahi bola! 😂
+
+      Iska matlab ye nahi ke main kehna nahi chahta.
+
+      Bas main tab tak nahi bolunga
+      jab tak aap mere saath genuinely
+      comfortable nahi ho jati.
+
+      Mujhe jaldi nahi hai.
+      Aapka comfort mere liye important hai.
+    </p>
+    <div class="highlight">
+      Kuch baatein jaldi kehne se zyada,
+      sahi waqt par kehna acha hota hai. ❤️
+    </div>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="card">
+    <div class="emoji">😂</div>
+    <div class="small">Seriousness break</div>
+    <h2>Ab thora mazaak bhi!</h2>
+    <p class="message">
+      Waise A R O N A...
+
+      Aap kabhi kabhi itni innocent banti hain
+      ke Google bhi confuse ho jaye
+      ke search kya karna hai. 😭
+
+      Aur meri harkatein dekh kar
+      shayad aap sochti hongi:
+
+      "Ya Allah, ye kis type ka insaan hai!" 😂
+    </p>
+    <div class="highlight">
+      Lekin tension nahi...
+      Main certified pagal nahi hun.
+      Abhi tak certificate nahi mila. 🤣
+    </div>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section class="card">
+    <div class="emoji">🤲</div>
+    <div class="small">A beautiful prayer for you</div>
+    <h2>Meri dua aapke liye</h2>
+    <p class="message">
+      Allah aapki zindagi ko khushiyon se bhar de.
+
+      Aapki har mushkil asaan kare,
+      aapke dil ko sukoon ata farmaye.
+
+      Aapko sehat, izzat, kamyabi
+      aur behtareen naseeb ata kare.
+
+      Aapki har jaiz dua qubool ho
+      aur aapke chehre ki muskurahat
+      hamesha qayam rahe.
+
+      Ameen Sum Ameen. 🤍
+    </p>
+    <div class="highlight">
+      Allah aapko hamesha apni hifazat mein rakhe. 🌙
+    </div>
+  </section>
+
+  <!-- PAGE 7 -->
+  <section class="card">
+    <div class="emoji">🦋</div>
+    <div class="small">One little thought</div>
+    <h2>Koi pressure nahi...</h2>
+    <p class="message">
+      Main ye nahi kehta ke har din perfect hoga.
+
+      Kabhi baat hogi, kabhi nahi bhi hogi.
+      Kabhi hasi mazaak, kabhi serious conversations.
+
+      Lekin meri taraf se hamesha respect hogi.
+
+      Aap apni speed se comfortable hona.
+      Kisi cheez ki koi jaldi nahi.
+
+      Aur please, apni smile aur apni khushi
+      ka khayal zaroor rakhna.
+    </p>
+    <div class="highlight">
+      Kuch connections ko waqt dena bhi zaroori hota hai. ♡
+    </div>
+  </section>
+
+  <!-- PAGE 8 -->
+  <section class="card">
+    <div class="emoji">🌙</div>
+    <div class="small">One last thing</div>
+    <h2>That's all, Arona! ♡</h2>
+    <p class="message">
+      Bas itna hi tha jo kehna tha.
+
+      Umeed hai ye website dekh kar
+      aapke face par ek choti si smile aayi hogi.
+
+      Aur agar aayi hai to meri effort successful! 😁
+    </p>
+
+    <div class="final-note">
+      Ek technical problem hai...
+
+      Mere paas ye access nahi hai
+      ke main aapke browser mein ghus kar
+      ye webpage khud band kar sakun. 😂
+
+      Isliye ab aapko khud hi
+      browser se close karna padega!
+
+      <br><br>
+      Take care, A R O N A.
+      Stay happy, stay blessed. 🤍
+
+      <div class="signature">
+        Made with care by Hussnain ♡
+      </div>
+    </div>
+  </section>
+
+  <div class="navigation">
+    <button class="navbtn prev" id="prev" onclick="changePage(-1)">
+      ← Previous
+    </button>
+
+    <span class="page-number" id="pageNumber">01 / 08</span>
+
+    <button class="navbtn" id="next" onclick="changePage(1)">
+      Next Page →
+    </button>
+  </div>
+
+  <div class="footer">
+    A small website, with a little thought behind it ♡
+  </div>
+
+</main>
+
+<script>
+let currentPage = 0;
+
+const cards = document.querySelectorAll('.card');
+const progress = document.getElementById('progress');
+const pageNumber = document.getElementById('pageNumber');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+cards.forEach(() => {
+  const bar = document.createElement('span');
+  progress.appendChild(bar);
+});
+
+const bars = progress.querySelectorAll('span');
+
+function showPage() {
+  cards.forEach((card,index) => {
+    card.classList.toggle('active',index === currentPage);
+  });
+
+  bars.forEach((bar,index) => {
+    bar.classList.toggle('active',index <= currentPage);
+  });
+
+  pageNumber.textContent =
+    String(currentPage+1).padStart(2,'0') +
+    ' / ' + String(cards.length).padStart(2,'0');
+
+  prev.disabled = currentPage === 0;
+
+  if(currentPage === cards.length-1) {
+    next.textContent = 'Read Again ↻';
+  } else {
+    next.textContent = 'Next Page →';
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function changePage(direction) {
+  if(direction === 1 && currentPage === cards.length-1) {
+    currentPage = 0;
+  } else {
+    currentPage = Math.max(
+      0,
+      Math.min(cards.length-1,currentPage+direction)
+    );
+  }
+
+  showPage();
+}
+
+// Optional music
+const audio = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+let playing = false;
+
+async function toggleMusic() {
+  if(!playing) {
+    try {
+      await audio.play();
+      playing = true;
+      musicBtn.textContent = '♫ Music ON';
+    } catch(error) {
+      musicBtn.textContent = '♫ Add music.mp3';
+    }
+  } else {
+    audio.pause();
+    playing = false;
+    musicBtn.textContent = '♫ Music OFF';
+  }
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = Math.random() > .5 ? '♡' : '♥';
+
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.fontSize = (12+Math.random()*18)+'px';
+  heart.style.animationDuration = (7+Math.random()*7)+'s';
+
+  document.getElementById('hearts').appendChild(heart);
+
+  setTimeout(() => heart.remove(),15000);
+}
+
+setInterval(createHeart,900);
+
+showPage();
+</script>
+
+</body>
+</html>
